@@ -1,10 +1,11 @@
--- ARITMA / Kak Zizah - salin SEMUA isi file ini ke Supabase -> SQL Editor -> Run
+-- Miko's Math Adventure - salin SEMUA isi file ini ke Supabase -> SQL Editor -> Run
 create table if not exists siswa (
   kode   text primary key,
   nama   text,
   kelas  text,
   dibuat timestamptz default now()
 );
+alter table siswa add column if not exists panggilan text;
 
 create table if not exists skor (
   id     bigint generated always as identity primary key,
