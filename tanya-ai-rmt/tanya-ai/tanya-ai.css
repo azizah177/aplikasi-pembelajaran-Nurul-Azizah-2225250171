@@ -1,11 +1,11 @@
 /* ==== Tanya AI (RMT) — ubah warna di sini agar sesuai tema website ==== */
 .tai {
-  --tai-utama: #5b2a86;      /* ungu tua */
-  --tai-muda:  #b98ce8;      /* ungu muda cerah */
-  --tai-latar: #f6f0fc;
-  --tai-teks:  #2b1d38;
+  --tai-utama: #2f65b5;      /* biru tua (tema Miko) */
+  --tai-muda:  #7fb6f5;      /* biru pastel */
+  --tai-latar: #eef6ff;
+  --tai-teks:  #26324f;
   --tai-putih: #ffffff;
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: "Fredoka", "Segoe UI", system-ui, -apple-system, sans-serif;
   color: var(--tai-teks);
   box-sizing: border-box;
 }
@@ -16,14 +16,14 @@
   position: fixed; right: 20px; bottom: 20px; z-index: 9998;
   background: var(--tai-utama); color: #fff; border: none; border-radius: 999px;
   padding: 14px 20px; font-size: 16px; font-weight: 600; cursor: pointer;
-  box-shadow: 0 6px 18px rgba(91,42,134,.35); transition: transform .2s;
+  box-shadow: 0 6px 18px rgba(47,101,181,.35); transition: transform .2s;
 }
 .tai-fab:hover { transform: translateY(-2px) scale(1.03); }
 
 /* Panel */
 .tai-panel {
   display: flex; flex-direction: column; background: var(--tai-putih);
-  border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px rgba(43,29,56,.25);
+  border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px rgba(38,50,79,.2);
 }
 .tai--floating .tai-panel {
   position: fixed; right: 20px; bottom: 84px; z-index: 9999;
@@ -50,26 +50,26 @@
 .tai-fase { display: flex; gap: 4px; padding: 8px 10px; background: var(--tai-latar); }
 .tai-fase div {
   flex: 1; text-align: center; font-size: 11px; padding: 6px 4px; border-radius: 8px;
-  background: #fff; color: #8a7a99; border: 1px solid #e6daf3; transition: all .3s;
+  background: #fff; color: #6b7a99; border: 1px solid #d3e3f6; transition: all .3s;
 }
 .tai-fase div.aktif { background: var(--tai-utama); color: #fff; border-color: var(--tai-utama); font-weight: 600; }
 .tai-fase div.lewat { color: var(--tai-utama); border-color: var(--tai-muda); }
 
 /* Isi obrolan */
 .tai-isi { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
-  background: #fcfaff; }
+  background: #f7fbff; }
 .tai-msg { max-width: 86%; padding: 10px 13px; border-radius: 14px; font-size: 14.5px; line-height: 1.5;
   white-space: normal; word-wrap: break-word; animation: tai-muncul .25s ease; }
-.tai-msg--ai { background: #fff; border: 1px solid #eadff6; align-self: flex-start; border-bottom-left-radius: 4px; }
+.tai-msg--ai { background: #fff; border: 1px solid #d3e3f6; align-self: flex-start; border-bottom-left-radius: 4px; }
 .tai-msg--siswa { background: var(--tai-utama); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
 .tai-msg--error { background: #fff1f1; border: 1px solid #f3c2c2; color: #9b2c2c; align-self: center; font-size: 13px; }
 .tai-msg strong { color: var(--tai-utama); }
 .tai-msg--siswa strong { color: #fff; }
-.tai-mengetik { align-self: flex-start; font-size: 13px; color: #8a7a99; font-style: italic; }
+.tai-mengetik { align-self: flex-start; font-size: 13px; color: #6b7a99; font-style: italic; }
 @keyframes tai-muncul { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* Kontrol bantuan & beban */
-.tai-kontrol { padding: 8px 10px 4px; border-top: 1px solid #efe6f8; background: #fff; }
+.tai-kontrol { padding: 8px 10px 4px; border-top: 1px solid #e4eefb; background: #fff; }
 .tai-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .tai-chips button {
   border: 1px solid var(--tai-muda); background: var(--tai-latar); color: var(--tai-utama);
@@ -77,18 +77,18 @@
 }
 .tai-chips button:hover { background: var(--tai-muda); color: #fff; }
 .tai-baris { display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  margin-top: 6px; font-size: 12px; color: #6d5d7c; flex-wrap: wrap; }
-.tai-beban button { border: 1px solid #e6daf3; background: #fff; border-radius: 8px;
+  margin-top: 6px; font-size: 12px; color: #56658a; flex-wrap: wrap; }
+.tai-beban button { border: 1px solid #d3e3f6; background: #fff; border-radius: 8px;
   padding: 3px 7px; cursor: pointer; font-size: 12px; }
 .tai-beban button.pilih { background: var(--tai-utama); color: #fff; border-color: var(--tai-utama); }
 .tai-tangga { display: inline-flex; gap: 3px; vertical-align: middle; }
-.tai-tangga i { width: 10px; height: 10px; border-radius: 3px; background: #e6daf3; display: inline-block; }
+.tai-tangga i { width: 10px; height: 10px; border-radius: 3px; background: #d3e3f6; display: inline-block; }
 .tai-tangga i.isi { background: var(--tai-muda); }
 
 /* Form */
 .tai-form { display: flex; gap: 8px; padding: 10px; background: #fff; }
 .tai-form textarea {
-  flex: 1; resize: none; border: 1.5px solid #e0d2ef; border-radius: 12px; padding: 9px 11px;
+  flex: 1; resize: none; border: 1.5px solid #c9dcf3; border-radius: 12px; padding: 9px 11px;
   font: inherit; font-size: 14.5px; min-height: 42px; max-height: 110px; outline: none;
 }
 .tai-form textarea:focus { border-color: var(--tai-utama); }

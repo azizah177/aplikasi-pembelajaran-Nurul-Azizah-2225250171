@@ -44,7 +44,8 @@ async function handleChat(body, env) {
   // Model utama + model cadangan (AI_MODEL_CADANGAN, boleh lebih dari satu, pisahkan dengan koma).
   // Model gratis kadang sibuk atau lambat, jadi permintaan dicoba ulang otomatis.
   const cadangan = String(env.AI_MODEL_CADANGAN || '').split(',').map(s => s.trim()).filter(Boolean);
-  const percobaan = [model, model, ...cadangan];
+  const daftarModel = [...new Set([model, ...cadangan])];
+  const percobaan = [...daftarModel, ...daftarModel];   // putaran kedua dipakai kalau waktu masih cukup
   const isiPermintaan = (namaModel) => JSON.stringify({
     model: namaModel,
     messages: [
@@ -57,35 +58,49 @@ async function handleChat(body, env) {
     stream: false,
   });
 
-  let reply = '', statusTerakhir = 0;
+  // Batas waktu total (ms). Di laptop longgar; di Netlify Functions gratis harus < 10 detik,
+  // jadi diatur lewat AI_BATAS_WAKTU_MS (misal 9000).
+  const batasTotal = parseInt(env.AI_BATAS_WAKTU_MS, 10) || 150000;
+  const mulai = Date.now();
+  const sisaWaktu = () => batasTotal - (Date.now() - mulai);
+
+  let reply = '', statusTerakhir = 0, perluJeda = false;
   for (let i = 0; i < percobaan.length && !reply; i++) {
-    if (i > 0) await new Promise(r => setTimeout(r, 1200));
+    // Model sibuk (429) langsung pindah ke model berikutnya; jeda singkat hanya setelah gangguan jaringan
+    // atau saat mulai putaran kedua.
+    if (perluJeda || i === daftarModel.length) await new Promise(r => setTimeout(r, Math.min(1000, Math.max(0, sisaWaktu() - 2500))));
+    perluJeda = false;
+    if (sisaWaktu() < 2500) break;            // waktu hampir habis: jangan mulai percobaan baru
     try {
       const resp = await fetch(`${baseUrl}/chat/completions`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
         body: isiPermintaan(percobaan[i]),
-        signal: AbortSignal.timeout(60000),   // maksimal 60 detik per percobaan
+        signal: AbortSignal.timeout(Math.min(60000, sisaWaktu())),   // maksimal 60 detik per percobaan
       });
       statusTerakhir = resp.status;
       if (!resp.ok) {
         const detail = await resp.text().catch(() => '');
         console.error(`AI error (${percobaan[i]})`, resp.status, detail.slice(0, 200));
         if (resp.status === 401 || resp.status === 402) break;   // key salah / saldo habis: tidak perlu dicoba ulang
+        if (resp.status >= 500) perluJeda = true;
         continue;
       }
       const data = await resp.json();
       reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
       if (!reply) console.error(`AI (${percobaan[i]}) membalas kosong, dicoba lagi`);
     } catch (e) {
-      statusTerakhir = 0;
-      console.error(`Gagal terhubung ke AI (${percobaan[i]}):`, e.name === 'TimeoutError' ? 'terlalu lama (>60 detik)' : e.message);
+      const habisWaktu = e.name === 'TimeoutError';
+      statusTerakhir = habisWaktu ? 'lambat' : 0;
+      perluJeda = !habisWaktu;
+      console.error(`Gagal terhubung ke AI (${percobaan[i]}):`, habisWaktu ? 'terlalu lama, waktu habis' : e.message);
     }
   }
 
   if (!reply) {
     const pesan = {
       0: 'Miko belum bisa tersambung. Cek internet, lalu kirim lagi pesanmu.',
+      lambat: 'Miko sedang sibuk berpikir. Tunggu sebentar, lalu kirim lagi pesanmu.',
       401: 'API key salah atau tidak berlaku. Cek lagi DEEPSEEK_API_KEY.',
       402: 'Saldo/kuota API habis. Isi saldo DeepSeek atau pakai model gratis OpenRouter (lihat README).',
       429: 'Miko sedang ramai dipakai. Tunggu sebentar, lalu kirim lagi pesanmu.',

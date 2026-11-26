@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eef6ff">
+  <title>Tanya Miko – Miko's Math Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Modak&family=Fredoka:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="tanya-ai/tanya-ai.css">
+  <style>
+    /* Tema sama dengan Miko's Math Adventure: kertas berpetak pastel, garis tebal ala stiker */
+    :root { --bg:#eef6ff; --line:#26324f; --muted:#56658a; --pink:#ff9cc2; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--line);
+      font-family: "Fredoka", "Segoe UI", system-ui, sans-serif;
+      background:
+        linear-gradient(rgba(38,50,79,.07) 1px, transparent 1px) 0 0/26px 26px,
+        linear-gradient(90deg, rgba(38,50,79,.07) 1px, transparent 1px) 0 0/26px 26px, var(--bg);
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+    .atas { max-width: 760px; margin: 0 auto; padding: 16px 0 10px; display: grid; gap: 12px; }
+    .kembali {
+      justify-self: start; display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border: 3px solid var(--line); border-radius: 12px; background: #fff;
+      color: var(--line); font-weight: 700; text-decoration: none; box-shadow: 0 3px 0 var(--line);
+    }
+    .kembali:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+    .sapa { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; }
+    .miko { width: 92px; }
+    .miko svg { width: 100%; height: auto; display: block; animation: ngambang 3s ease-in-out infinite; }
+    @keyframes ngambang { 50% { transform: translateY(-5px); } }
+    h1 {
+      margin: 0; font-family: "Modak", "Arial Rounded MT Bold", sans-serif; font-weight: 400;
+      font-size: clamp(2rem, 7vw, 2.8rem); line-height: 1; letter-spacing: .03em;
+      color: #82bcff; -webkit-text-stroke: 2px var(--line); paint-order: stroke fill;
+      text-shadow: 0 4px 0 var(--line);
+    }
+    .sapa p { margin: 6px 0 0; color: var(--muted); font-weight: 600; line-height: 1.4; }
+    #tanya-ai-root { padding: 4px 0 24px; }
+    .tai--inline .tai-panel { border: 3px solid var(--line); box-shadow: 0 5px 0 var(--line); }
+    @media (prefers-reduced-motion: reduce) { .miko svg { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="atas">
+    <a class="kembali" href="index.html#home">← Kembali ke menu</a>
+    <div class="sapa">
+      <div class="miko" aria-hidden="true"><svg viewBox="0 0 120 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="60" cy="127" rx="34" ry="5" fill="#26324f" opacity=".12"/><g class="badan"><circle cx="27" cy="34" r="16" fill="#7fb6f5" stroke="#26324f" stroke-width="3"/><circle cx="27" cy="34" r="8" fill="#ffafcc"/><circle cx="93" cy="34" r="16" fill="#7fb6f5" stroke="#26324f" stroke-width="3"/><circle cx="93" cy="34" r="8" fill="#ffafcc"/><ellipse cx="44" cy="119" rx="12" ry="7" fill="#7fb6f5" stroke="#26324f" stroke-width="3"/><ellipse cx="76" cy="119" rx="12" ry="7" fill="#7fb6f5" stroke="#26324f" stroke-width="3"/><ellipse cx="17" cy="88" rx="8" ry="13" transform="rotate(25 17 88)" fill="#a9d1ff" stroke="#26324f" stroke-width="3"/><ellipse cx="60" cy="72" rx="44" ry="45" fill="#bfdcff" stroke="#26324f" stroke-width="3"/><ellipse cx="60" cy="96" rx="24" ry="17" fill="#c4f0d8"/><text x="60" y="104" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#1f8a5b">+</text><g class="mata"><ellipse cx="45" cy="64" rx="7" ry="8.5" fill="#26324f"/><ellipse cx="75" cy="64" rx="7" ry="8.5" fill="#26324f"/><circle cx="47.5" cy="61" r="2.6" fill="#fff"/><circle cx="77.5" cy="61" r="2.6" fill="#fff"/></g><ellipse cx="33" cy="77" rx="7" ry="4" fill="#ffafcc"/><ellipse cx="87" cy="77" rx="7" ry="4" fill="#ffafcc"/><ellipse cx="60" cy="72" rx="3" ry="2" fill="#26324f"/><ellipse class="mulut" cx="60" cy="79" rx="6" ry="3.5" fill="#c2335f"/><polygon points="60,12 90,23 60,34 30,23" fill="#26324f"/><rect x="47" y="25" width="26" height="9" rx="2" fill="#26324f"/><path d="M88 23 v13" stroke="#f48fb1" stroke-width="3" stroke-linecap="round"/><circle cx="88" cy="38" r="3.5" fill="#f48fb1"/><g class="tangan"><ellipse cx="103" cy="82" rx="8" ry="13" transform="rotate(-25 103 82)" fill="#a9d1ff" stroke="#26324f" stroke-width="3"/></g></g></svg></div>
+      <div>
+        <h1>Tanya Miko</h1>
+        <p>Tulis soal barisan atau deret aritmetika. Miko tidak langsung memberi jawaban, tapi menemanimu berpikir langkah demi langkah.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="tanya-ai-root"></div>
+
+  <script src="tanya-ai/tanya-ai.js"
+          data-mode="inline"
+          data-materi="Barisan dan deret aritmetika (kelas VIII SMP)"
+          data-tokoh="Miko"></script>
+</body>
+</html>

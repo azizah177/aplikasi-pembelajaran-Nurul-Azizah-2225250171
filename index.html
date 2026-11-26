@@ -319,6 +319,7 @@ footer{max-width:720px;margin:24px auto 0;text-align:center;color:var(--muted);f
       <button class="menu-item" data-go="kalkulator" style="--c1:var(--hijau)"><span class="em">=</span><b>Kalkulator</b><small>Hitung + langkah</small></button>
       <button class="menu-item" data-go="latihan" style="--c1:var(--biru)"><span class="em">✎</span><b>Latihan</b><small>Mudah ke sulit</small></button>
       <button class="menu-item wide" data-go="literasi" style="--c1:var(--pink)"><span class="em">★</span><b>Tes Literasi Matematika</b><small>4 soal cerita · skor per tahap · maks 24</small></button>
+      <a class="menu-item wide" href="tanya-ai.html" style="--c1:var(--biru);text-decoration:none"><span class="em">?</span><b>Tanya Miko (AI)</b><small>Bingung? Tanya Miko, dibimbing langkah demi langkah</small></a>
       <button class="menu-item" data-go="progres" style="--c1:var(--hijau)"><span class="em">↗</span><b>Progres</b><small>Riwayat skormu</small></button>
       <button class="menu-item" data-go="rekap" style="--c1:var(--biru)"><span class="em">▤</span><b>Rekap Nilai</b><small>Semua siswa (guru/dosen)</small></button>
       <button class="menu-item wide" id="btnLogout" style="--c1:#fff"><span class="em">⇠</span><b>Ganti Pemain</b><small>Masuk dengan nama lain</small></button>
@@ -1431,6 +1432,12 @@ async function renderProgres() {
 state.siswa = muat("siswa");
 segarkanTombolMusik();
 try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices(); } catch (e) {}
+// Kembali dari halaman Tanya Miko (index.html#home): langsung ke menu tanpa pembuka, kalau identitas sudah diisi.
+if (location.hash === "#home" && state.siswa) {
+  sudahMasuk = true; state.sudahDisapa = true;
+  $("#intro").remove(); introPg && introPg.matikan(); introPg = null;
+  tampil("home");
+}
 </script>
 </body>
 </html>
