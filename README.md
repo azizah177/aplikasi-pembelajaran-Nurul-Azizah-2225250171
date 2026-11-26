@@ -34,6 +34,31 @@ Miko, maskot aplikasi, menemani di setiap halaman dan memberi arahan.
 | `index.html` | Aplikasi lengkap dalam satu file (HTML, CSS, JavaScript). File ini yang dipasang di Netlify. |
 | `supabase-setup.sql` | Perintah SQL untuk membuat tabel `siswa` dan `skor` di Supabase. |
 | `versi-python/` | Versi awal aplikasi dengan backend Python (Flask) dan database SQLite atau Supabase. |
+| `tanya-ai-rmt/` | Fitur **Tanya AI**: Miko sebagai pembimbing berpikir berbasis AI (model *Rigorous Mathematical Thinking*). |
+
+## Tanya AI (Miko sebagai pembimbing berpikir)
+
+Siswa bisa bertanya soal barisan dan deret aritmetika kepada Miko. Miko **tidak memberi jawaban akhir**, tetapi membimbing langkah demi langkah mengikuti 3 fase *Rigorous Mathematical Thinking* (pahami soal → temukan pola → coba sendiri).
+
+- Bahasa disesuaikan untuk siswa SMP kelas VIII: kalimat pendek, satu pertanyaan konkret per pesan, tanpa istilah sulit.
+- Tombol bantuan: **Bantu pahami soal**, **Minta petunjuk** (tingkat bantuan 0–4), **Cek jawabanku**, **Soal serupa**, serta pilihan beban **Ringan / Sedang / Berat** untuk mengelola *cognitive load*.
+- AI diakses lewat OpenRouter (model gratis NVIDIA Nemotron, dengan model cadangan otomatis bila sibuk).
+- Rumus ditampilkan sebagai teks biasa (Sₙ, Uₙ, ×), bukan kode LaTeX.
+
+**Menjalankan** (butuh Node.js 18+ dan API key OpenRouter):
+
+```bash
+cd tanya-ai-rmt
+copy .env.example .env
+```
+
+Isi `DEEPSEEK_API_KEY`, `AI_BASE_URL=https://openrouter.ai/api/v1`, dan `AI_MODEL` di file `.env`, lalu:
+
+```bash
+node server.js
+```
+
+Buka http://localhost:3000/tanya-ai.html. File `.env` berisi API key dan tidak di-upload ke GitHub.
 
 ## Teknologi
 

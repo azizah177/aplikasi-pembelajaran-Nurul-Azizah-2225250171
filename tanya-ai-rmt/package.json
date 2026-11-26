@@ -1,0 +1,10 @@
+{
+  "name": "tanya-ai-rmt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Asisten belajar AI (DeepSeek) dengan model Rigorous Mathematical Thinking",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18" }
+}
