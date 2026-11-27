@@ -23,6 +23,7 @@ Aplikasi bisa dibuka di laptop maupun HP tanpa login.
 | Kalkulator | Menghitung Uₙ dan Sₙ dari a, b, n beserta langkah pengerjaannya. |
 | Latihan | Soal mudah sampai sulit. Siswa memilih rumus dulu, baru menghitung. Jawaban benar disambut tepuk tangan, jawaban salah berbunyi bom. Tersedia soal variasi acak. |
 | Tes Literasi Matematika | 4 soal cerita sesuai 4 indikator Mathematical Literacy, dinilai per tahap (skor maksimal 24). Informasi penting pada soal diberi tanda. |
+| Tanya Miko (AI) | Siswa bertanya soal barisan dan deret kepada Miko. Miko tidak memberi jawaban akhir, tetapi membimbing langkah demi langkah dengan model *Rigorous Mathematical Thinking*, memakai bahasa sederhana untuk siswa SMP kelas VIII. |
 | Progres dan Rekap Nilai | Riwayat skor tiap siswa dan rekap nilai semua siswa untuk guru atau dosen. |
 
 Miko, maskot aplikasi, menemani di setiap halaman dan memberi arahan.
