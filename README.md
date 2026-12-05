@@ -22,7 +22,7 @@ Aplikasi bisa dibuka di laptop maupun HP tanpa login.
 | Lab 3D | Kolom kubus 3D (three.js) menggambarkan suku-suku barisan. Nilai a, b, dan n bisa digeser untuk melihat Uₙ dan Sₙ. |
 | Kalkulator | Menghitung Uₙ dan Sₙ dari a, b, n beserta langkah pengerjaannya. |
 | Latihan | Soal mudah sampai sulit. Siswa memilih rumus dulu, baru menghitung. Jawaban benar disambut tepuk tangan, jawaban salah berbunyi bom. Tersedia soal variasi acak. |
-| Tes Literasi Matematika | 4 soal cerita sesuai 4 indikator Mathematical Literacy, dinilai per tahap (skor maksimal 24). Informasi penting pada soal diberi tanda. |
+| Tes Literasi Matematika | 5 soal dari instrumen penelitian (kisi-kisi Mathematical Literacy), dinilai per tahap sesuai rubrik (skor maksimal 30). Informasi penting pada soal diberi tanda. |
 | Tanya Miko (AI) | Siswa bertanya soal barisan dan deret kepada Miko. Miko tidak memberi jawaban akhir, tetapi membimbing langkah demi langkah dengan model *Rigorous Mathematical Thinking*, memakai bahasa sederhana untuk siswa SMP kelas VIII. |
 | Progres dan Rekap Nilai | Riwayat skor tiap siswa dan rekap nilai semua siswa untuk guru atau dosen. |
 
@@ -43,8 +43,39 @@ Siswa bisa bertanya soal barisan dan deret aritmetika kepada Miko. Miko **tidak 
 
 - Bahasa disesuaikan untuk siswa SMP kelas VIII: kalimat pendek, satu pertanyaan konkret per pesan, tanpa istilah sulit.
 - Tombol bantuan: **Bantu pahami soal**, **Minta petunjuk** (tingkat bantuan 0–4), **Cek jawabanku**, **Soal serupa**, serta pilihan beban **Ringan / Sedang / Berat** untuk mengelola *cognitive load*.
-- AI diakses lewat OpenRouter (model gratis NVIDIA Nemotron, dengan model cadangan otomatis bila sibuk).
+- AI diakses lewat **OpenRouter** (model gratis Baidu ERNIE, dengan Google Gemma dan NVIDIA Nemotron sebagai cadangan otomatis bila sibuk). OpenRouter dipakai sebagai pengganti DeepSeek karena API DeepSeek berbayar.
 - Rumus ditampilkan sebagai teks biasa (Sₙ, Uₙ, ×), bukan kode LaTeX.
+
+**Keamanan API key:** API key tidak ada di kode frontend maupun di GitHub. Key disimpan sebagai variabel lingkungan di backend: file `.env` saat dijalankan di laptop (dikecualikan lewat `.gitignore`) dan *Environment Variables* Netlify untuk versi online. Halaman web hanya mengirim pertanyaan ke `/api/chat`; fungsi server (`tanya-ai-rmt/netlify/functions/chat.js`) yang menghubungi AI.
+
+## Dasar penelitian: kebutuhan siswa S01
+
+Fitur aplikasi dirancang dari hasil wawancara Cognitive Load dan uji coba soal Mathematical Literacy pada siswa yang sama (S01).
+
+| Temuan | Asal | Wujud di aplikasi |
+|---|---|---|
+| Lebih mudah paham jika penjelasan singkat, tidak bertele-tele | Wawancara | Materi berupa kartu singkat; pesan Miko maksimal ±60 kata, satu langkah per pesan |
+| Sering tertukar memilih rumus Uₙ dan Sₙ | Wawancara | Kartu materi "Uₙ atau Sₙ?"; di Latihan siswa memilih rumus dulu; Miko selalu menanyakan "satu suku atau jumlah semua suku?" |
+| Terbantu jika contoh dibuka bertahap dan soal dari mudah ke sulit | Wawancara | Langkah contoh dibuka satu per satu; Latihan mudah → sedang → sulit; tangga bantuan Miko 0–4 |
+| Terbantu jika informasi penting ditandai | Wawancara | Informasi penting pada soal cerita diberi warna; Miko menyebut ulang a, b, n dan yang ditanya |
+| Langsung menghitung tanpa menyebut apa yang dibandingkan (soal 1) | Uji coba | Tahap 1 Tes Literasi menanyakan apa yang dibandingkan; Miko bertanya "Yang dibandingkan apa?" sebelum menghitung |
+| Jarang menulis alasan mengapa situasi termasuk barisan aritmetika | Uji coba | Tahap "barisan aritmetika karena…" pada soal 2; Miko meminta alasan dengan kata sendiri |
+| Sudah lancar menulis a, b, n dan memakai rumus | Uji coba | Miko memakai kemampuan ini sebagai pijakan dan tidak mengulang dari awal |
+| Hasil uang ditulis tanpa satuan (contoh "136" untuk Rp136.000) | Uji coba | Miko mengingatkan menulis satuan dan menafsirkan hasil sesuai konteks |
+
+## Penerapan RMT dan pengelolaan Cognitive Load
+
+| Komponen | Penerapan di Tanya Miko |
+|---|---|
+| RMT Fase I: pengembangan kognitif (orientasi soal) | Tombol **Bantu pahami soal**; Miko meminta siswa menulis yang diketahui dan ditanyakan |
+| RMT Fase II: konten sebagai proses (temukan pola) | Miko bertanya "Dari 2 ke 5, tambah berapa?" agar siswa menemukan beda dan rumus sendiri |
+| RMT Fase III: latihan konstruksi konseptual | Tombol **Cek jawabanku** dan **Soal serupa**; siswa mengerjakan sendiri lalu menjelaskan alasannya |
+| Tidak memberi jawaban akhir | Diminta jawaban langsung, Miko menolak dengan ramah dan mengajak berpikir satu langkah |
+| Intrinsic load | Soal dipecah menjadi langkah kecil; tombol **Minta petunjuk** menaikkan bantuan bertahap (0–4) |
+| Extraneous load | Pesan pendek, bahasa siswa SMP kelas VIII, tanpa istilah sulit dan tanpa kode LaTeX |
+| Germane load | Pertanyaan pemantik, siswa menjelaskan dengan kata sendiri, soal serupa dalam konteks lain |
+| Beban yang dirasakan siswa | Tombol **Ringan / Sedang / Berat**; jika "Berat", langkah diperkecil |
+| Mathematical Literacy | Miko membimbing dari soal cerita ke model matematika, menghitung, lalu menafsirkan hasil kembali ke konteks soal |
 
 **Menjalankan** (butuh Node.js 18+ dan API key OpenRouter):
 
@@ -66,6 +97,7 @@ Buka http://localhost:3000/tanya-ai.html. File `.env` berisi API key dan tidak d
 - **Frontend:** HTML, CSS, JavaScript, dan three.js untuk tampilan 3D
 - **Suara:** Web Speech API untuk suara Miko, Web Audio API untuk musik dan efek suara
 - **Database:** Supabase (PostgreSQL) untuk menyimpan identitas dan nilai siswa
+- **AI:** OpenRouter (model gratis) lewat Netlify Functions; API key di variabel lingkungan backend
 - **Hosting:** Netlify
 - **Versi Python:** Flask
 
