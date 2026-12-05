@@ -318,7 +318,7 @@ footer{max-width:720px;margin:24px auto 0;text-align:center;color:var(--muted);f
       <button class="menu-item" data-go="lab" style="--c1:var(--pink)"><span class="em">3D</span><b>Lab 3D</b><small>Lihat pola tumbuh</small></button>
       <button class="menu-item" data-go="kalkulator" style="--c1:var(--hijau)"><span class="em">=</span><b>Kalkulator</b><small>Hitung + langkah</small></button>
       <button class="menu-item" data-go="latihan" style="--c1:var(--biru)"><span class="em">✎</span><b>Latihan</b><small>Mudah ke sulit</small></button>
-      <button class="menu-item wide" data-go="literasi" style="--c1:var(--pink)"><span class="em">★</span><b>Tes Literasi Matematika</b><small>4 soal cerita · skor per tahap · maks 24</small></button>
+      <button class="menu-item wide" data-go="literasi" style="--c1:var(--pink)"><span class="em">★</span><b>Tes Literasi Matematika</b><small>5 soal · skor per tahap · maks 30</small></button>
       <a class="menu-item wide" href="tanya-ai.html" style="--c1:var(--biru);text-decoration:none"><span class="em">?</span><b>Tanya Miko (AI)</b><small>Bingung? Tanya Miko, dibimbing langkah demi langkah</small></a>
       <button class="menu-item" data-go="progres" style="--c1:var(--hijau)"><span class="em">↗</span><b>Progres</b><small>Riwayat skormu</small></button>
       <button class="menu-item" data-go="rekap" style="--c1:var(--biru)"><span class="em">▤</span><b>Rekap Nilai</b><small>Semua siswa (guru/dosen)</small></button>
@@ -460,52 +460,68 @@ const LATIHAN_DASAR = [
 ];
 
 const LITERASI = [
-  { id:1, indikator:"Mathematical Reasoning", judul:"Memilih Rencana Menabung",
-    soal:"Rina ingin menabung selama 10 minggu. Rencana A: minggu pertama Rp10.000, lalu setiap minggu naik Rp2.000. Rencana B: setiap minggu tetap Rp15.000. Rina ingin total tabungannya sebanyak mungkin. Rencana mana yang sebaiknya dipilih Rina? Jelaskan alasan matematismu.",
-    penting:["10 minggu","Rp10.000","naik Rp2.000","tetap Rp15.000","total tabungan"],
+  /* Soal dan tahapan mengikuti instrumen penelitian:
+     Kisi-kisi_Nurul Azizah_2225250171.docx (5 soal, skor maksimal 30). */
+  { id:1, indikator:"Mathematical Reasoning", judul:"Memilih Susunan Kursi",
+    deskripsi:"Mengidentifikasi hubungan matematis, membandingkan alternatif, memberi alasan, dan menentukan keputusan.",
+    soal:"Sebuah aula memiliki dua pilihan susunan kursi. Susunan A terdiri atas 8 baris, dengan baris pertama 12 kursi dan setiap baris berikutnya bertambah 2 kursi. Susunan B juga terdiri atas 8 baris, dengan baris pertama 10 kursi dan setiap baris berikutnya bertambah 3 kursi. Panitia ingin memilih susunan yang menyediakan jumlah kursi lebih banyak. Susunan manakah yang sebaiknya dipilih? Bandingkan jumlah seluruh kursi pada kedua susunan dan jelaskan alasanmu.",
+    penting:["8 baris","12 kursi","bertambah 2 kursi","10 kursi","bertambah 3 kursi","jumlah kursi lebih banyak"],
     tahap:[
-      {teks:"Tahap 1 — Yang harus dibandingkan adalah …", tipe:"pilihan", opsi:["Tabungan minggu ke-10 saja","TOTAL tabungan 10 minggu tiap rencana","Tabungan minggu pertama"], kunci:1, skor:1},
-      {teks:"Tahap 2a — Total tabungan Rencana A (S₁₀) = Rp …", tipe:"angka", kunci:190000, skor:1},
-      {teks:"Tahap 2b — Total tabungan Rencana B = Rp …", tipe:"angka", kunci:150000, skor:1},
-      {teks:"Tahap 3 — Selisih total A dan B = Rp …", tipe:"angka", kunci:40000, skor:1},
-      {teks:"Tahap 4 — Keputusan: Rina sebaiknya memilih …", tipe:"pilihan", opsi:["Rencana A","Rencana B","Sama saja"], kunci:0, skor:1},
-      {teks:"Tahap 5 — Alasan yang tepat:", tipe:"pilihan", opsi:["Karena minggu pertama A lebih kecil","Karena total A lebih besar Rp40.000 walaupun awalnya lebih kecil","Karena B nilainya tetap sehingga lebih mudah"], kunci:1, skor:1},
+      {teks:"Tahap 1 — Yang harus dibandingkan adalah …", tipe:"pilihan", opsi:["Banyak kursi pada baris ke-8 saja","JUMLAH seluruh kursi dari 8 baris pada tiap susunan","Banyak kursi pada baris pertama"], kunci:1, skor:1},
+      {teks:"Tahap 2 — Informasi yang diketahui:", tipe:"pilihan", opsi:["A: a = 12, b = 2, n = 8 · B: a = 10, b = 3, n = 8","A: a = 2, b = 12, n = 8 · B: a = 3, b = 10, n = 8","A: a = 12, b = 8, n = 2 · B: a = 10, b = 8, n = 3"], kunci:0, skor:2},
+      {teks:"Tahap 3 — Suku terakhir (U₈) tiap susunan:", tipe:"ganda", label:["U₈ susunan A","U₈ susunan B"], kunci:[26,31], skor:1},
+      {teks:"Tahap 4 — Jumlah seluruh kursi (S₈) tiap susunan:", tipe:"ganda", label:["S₈ susunan A","S₈ susunan B"], kunci:[152,164], skor:1},
+      {teks:"Tahap 5 — Keputusan dan alasannya:", tipe:"pilihan", opsi:["Susunan A, karena baris pertamanya lebih banyak","Susunan B, karena jumlah kursinya 164, lebih banyak 12 kursi daripada susunan A (152)","Sama saja, karena banyak barisnya sama-sama 8"], kunci:1, skor:1},
     ],
-    pembahasan:["Yang dibandingkan adalah TOTAL 10 minggu, bukan satu minggu.","A: S₁₀ = 10/2 × (2×10.000 + 9×2.000) = 5 × 38.000 = Rp190.000","B: 10 × 15.000 = Rp150.000","Selisih: 190.000 − 150.000 = Rp40.000","Pilih Rencana A, karena totalnya lebih besar walaupun minggu awalnya lebih kecil."] },
-  { id:2, indikator:"Formulating Situations Mathematically", judul:"Kursi Gedung Pertunjukan",
-    soal:"Sebuah gedung pertunjukan memiliki 15 baris kursi. Baris pertama berisi 20 kursi dan setiap baris berikutnya bertambah 4 kursi. Gedung dicat ulang tahun 2020. Panitia sudah menjual 700 tiket. Apakah kursi di gedung cukup untuk semua penonton? Ubah situasi ini menjadi model matematika, lalu selesaikan.",
-    penting:["15 baris","20 kursi","bertambah 4 kursi","700 tiket"],
+    pembahasan:["Kedua susunan membentuk barisan aritmetika. Yang dibandingkan adalah JUMLAH seluruh kursi 8 baris.","A: a = 12, b = 2, n = 8. B: a = 10, b = 3, n = 8.","U₈ A = 12 + (8 − 1) × 2 = 26. U₈ B = 10 + (8 − 1) × 3 = 31.","S₈ A = 8/2 × (12 + 26) = 4 × 38 = 152 kursi. S₈ B = 8/2 × (10 + 31) = 4 × 41 = 164 kursi.","Pilih susunan B, karena kursinya 12 lebih banyak (164 − 152)."] },
+  { id:2, indikator:"Formulating Situations Mathematically", judul:"Menata Pot Tanaman",
+    deskripsi:"Mengidentifikasi informasi relevan, menentukan besaran, dan menerjemahkan situasi nyata menjadi model matematika.",
+    soal:"Dalam kegiatan menata pot tanaman, siswa menyusun pot dalam beberapa baris. Baris pertama berisi 5 pot. Setiap baris berikutnya berisi 3 pot lebih banyak daripada baris sebelumnya. Buatlah model matematika untuk menentukan banyak pot pada baris ke-n. Kemudian, tentukan banyak pot pada baris ke-7.",
+    penting:["Baris pertama berisi 5 pot","3 pot lebih banyak","baris ke-n","baris ke-7"],
     tahap:[
-      {teks:"Tahap 1 — Suku pertama (a) = …", tipe:"angka", kunci:20, skor:1},
-      {teks:"Tahap 2 — Beda (b) = …", tipe:"angka", kunci:4, skor:1},
-      {teks:"Tahap 3 — Banyak suku (n) = …", tipe:"angka", kunci:15, skor:1},
-      {teks:"Tahap 4 — Model matematika yang tepat:", tipe:"pilihan", opsi:["U₁₅ = 20 + 14 × 4","S₁₅ = 15/2 × (2×20 + 14×4)","700 ÷ 15"], kunci:1, skor:1},
-      {teks:"Tahap 5 — Jumlah seluruh kursi = …", tipe:"angka", kunci:720, skor:1},
-      {teks:"Tahap 6 — Kesimpulan:", tipe:"pilihan", opsi:["Tidak cukup, kurang 20 kursi","Cukup, masih sisa 20 kursi","Cukup, sisa 76 kursi"], kunci:1, skor:1},
+      {teks:"Tahap 1 — Yang diketahui dan ditanyakan:", tipe:"pilihan", opsi:["Diketahui baris pertama 5 pot dan bertambah 3 pot; ditanya banyak pot pada baris ke-7","Diketahui 7 baris; ditanya jumlah semua pot","Diketahui baris pertama 3 pot dan bertambah 5 pot; ditanya baris ke-7"], kunci:0, skor:1},
+      {teks:"Tahap 2 — Susunan pot ini merupakan …", tipe:"pilihan", opsi:["Barisan aritmetika, karena pertambahannya tetap, yaitu 3 pot","Deret aritmetika, karena potnya dijumlahkan","Bukan barisan aritmetika, karena jumlah potnya berubah"], kunci:0, skor:1},
+      {teks:"Tahap 3 — Nilai yang diketahui:", tipe:"ganda", label:["a","b","n"], kunci:[5,3,7], skor:1},
+      {teks:"Tahap 4 — Model matematika banyak pot pada baris ke-n:", tipe:"pilihan", opsi:["Uₙ = 5 + (n − 1) × 3","Uₙ = 3 + (n − 1) × 5","Sₙ = n/2 × (2 × 5 + (n − 1) × 3)"], kunci:0, skor:1},
+      {teks:"Tahap 5 — Banyak pot pada baris ke-7 (U₇) = …", tipe:"angka", kunci:23, skor:1},
+      {teks:"Tahap 6 — Kesimpulan:", tipe:"pilihan", opsi:["Banyak pot pada baris ke-7 adalah 23 pot","Jumlah semua pot sampai baris ke-7 adalah 23 pot","Banyak pot pada baris ke-7 adalah 26 pot"], kunci:0, skor:1},
     ],
-    pembahasan:["Informasi \"dicat tahun 2020\" tidak dipakai (informasi pengecoh).","a = 20, b = 4, n = 15. Ditanya total kursi → Sₙ.","S₁₅ = 15/2 × (40 + 56) = 15/2 × 96 = 720 kursi","720 ≥ 700 → cukup, sisa 720 − 700 = 20 kursi."] },
-  { id:3, indikator:"Employing Mathematical Concepts, Facts, and Procedures", judul:"Produksi Kue",
-    soal:"Bu Sari membuat kue untuk dijual. Hari pertama ia membuat 30 kue, hari kedua 35 kue, hari ketiga 40 kue, dan seterusnya. Keuntungan setiap kue Rp1.500. Berapa kue yang dibuat pada hari ke-12, berapa total kue selama 12 hari, dan berapa total keuntungannya? Tunjukkan langkah perhitunganmu.",
-    penting:["30 kue","35 kue","hari ke-12","total kue selama 12 hari","Rp1.500"],
+    pembahasan:["Diketahui: baris pertama 5 pot, tiap baris bertambah 3 pot. Ditanya: banyak pot baris ke-7.","Pertambahannya tetap (3 pot), jadi ini barisan aritmetika.","a = 5, b = 3, n = 7.","Model: Uₙ = a + (n − 1)b = 5 + (n − 1) × 3.","U₇ = 5 + 6 × 3 = 5 + 18 = 23.","Jadi, baris ke-7 berisi 23 pot."] },
+  { id:3, indikator:"Employing Mathematical Concepts, Facts, and Procedures", judul:"Suku ke-12",
+    deskripsi:"Memilih serta menggunakan konsep, operasi, prosedur, dan strategi matematika untuk memperoleh solusi.",
+    soal:"Diketahui suatu barisan aritmetika memiliki suku pertama 7 dan beda 4. Tentukan suku ke-12 barisan tersebut. Tunjukkan rumus dan langkah perhitungan yang digunakan.",
+    penting:["suku pertama 7","beda 4","suku ke-12"],
     tahap:[
-      {teks:"Tahap 1 — Beda (b) = …", tipe:"angka", kunci:5, skor:1},
-      {teks:"Tahap 2 — Kue hari ke-12 (U₁₂) = …", tipe:"angka", kunci:85, skor:2},
-      {teks:"Tahap 3 — Total kue 12 hari (S₁₂) = …", tipe:"angka", kunci:690, skor:2},
-      {teks:"Tahap 4 — Total keuntungan = Rp …", tipe:"angka", kunci:1035000, skor:1},
+      {teks:"Tahap 1 — Nilai yang diketahui:", tipe:"ganda", label:["a","b","n"], kunci:[7,4,12], skor:1},
+      {teks:"Tahap 2 — Rumus yang dipakai:", tipe:"pilihan", opsi:["Uₙ = a + (n − 1)b","Sₙ = n/2 × (a + Uₙ)","Uₙ = a × n + b"], kunci:0, skor:2},
+      {teks:"Tahap 3 — Memasukkan nilai ke rumus:", tipe:"pilihan", opsi:["U₁₂ = 7 + (12 − 1) × 4","U₁₂ = 4 + (12 − 1) × 7","U₁₂ = 7 + 12 × 4"], kunci:0, skor:2},
+      {teks:"Tahap 4 — Suku ke-12 (U₁₂) = …", tipe:"angka", kunci:51, skor:1},
     ],
-    pembahasan:["b = 35 − 30 = 5","U₁₂ = 30 + 11 × 5 = 85 kue","S₁₂ = 12/2 × (30 + 85) = 6 × 115 = 690 kue","Keuntungan = 690 × 1.500 = Rp1.035.000"] },
-  { id:4, indikator:"Interpreting, Applying, and Evaluating Mathematical Outcomes", judul:"Menabung untuk Sepeda",
-    soal:"Doni menabung Rp50.000 pada bulan pertama, lalu setiap bulan tabungannya naik Rp25.000. Ia ingin membeli sepeda seharga Rp1.500.000. Temannya menghitung: 50.000 + (n − 1) × 25.000 = 1.500.000, sehingga n = 59. Temannya menyimpulkan Doni harus menabung 59 bulan. Apakah kamu setuju? Tentukan berapa bulan sebenarnya Doni harus menabung dan jelaskan alasanmu.",
-    penting:["Rp50.000","naik Rp25.000","Rp1.500.000","n = 59"],
+    pembahasan:["a = 7, b = 4, n = 12. Ditanya U₁₂.","Yang dicari satu suku, jadi pakai Uₙ = a + (n − 1)b.","U₁₂ = 7 + (12 − 1) × 4 = 7 + 11 × 4.","U₁₂ = 7 + 44 = 51."] },
+  { id:4, indikator:"Interpreting, Applying, and Evaluating Mathematical Outcomes", judul:"Memeriksa Cara Dina",
+    deskripsi:"Menafsirkan hasil matematika dalam konteks, menilai kewajaran hasil, dan mengambil keputusan.",
+    soal:"Dina memiliki barisan 4, 7, 10, 13, ... Ia menghitung jumlah 6 suku pertama dengan cara 6 × 4 = 24. Dina menyimpulkan bahwa jumlah 6 suku pertama adalah 24. Apakah kamu setuju dengan cara dan kesimpulan Dina? Periksa perhitungannya dan jelaskan jawabanmu.",
+    penting:["4, 7, 10, 13","jumlah 6 suku pertama","6 × 4 = 24"],
     tahap:[
-      {teks:"Tahap 1 — Pendapatmu tentang cara teman Doni:", tipe:"pilihan", opsi:["Setuju, rumusnya sudah benar","Tidak setuju, harga sepeda dibandingkan dengan TOTAL tabungan (Sₙ), bukan Uₙ","Tidak setuju, seharusnya dibagi 25.000"], kunci:1, skor:1},
-      {teks:"Tahap 2 — Total tabungan 9 bulan (S₉) = Rp …", tipe:"angka", kunci:1350000, skor:1},
-      {teks:"Tahap 3 — Kekurangan uang setelah 9 bulan = Rp …", tipe:"angka", kunci:150000, skor:1},
-      {teks:"Tahap 4 — Total tabungan 10 bulan (S₁₀) = Rp …", tipe:"angka", kunci:1625000, skor:1},
-      {teks:"Tahap 5 — Doni minimal menabung … bulan", tipe:"angka", kunci:10, skor:1},
-      {teks:"Tahap 6 — Sisa uang setelah membeli sepeda = Rp …", tipe:"angka", kunci:125000, skor:1},
+      {teks:"Tahap 1 — Nilai yang diketahui:", tipe:"ganda", label:["a","b","n"], kunci:[4,3,6], skor:1},
+      {teks:"Tahap 2 — Pendapatmu tentang cara Dina:", tipe:"pilihan", opsi:["Belum tepat, karena Dina hanya mengalikan banyak suku dengan suku pertama, padahal tiap suku nilainya berbeda","Sudah tepat","Belum tepat, seharusnya 6 × 3"], kunci:0, skor:1},
+      {teks:"Tahap 3 — Enam suku pertama barisan itu:", tipe:"pilihan", opsi:["4, 7, 10, 13, 16, 19","4, 7, 10, 13, 16, 18","4, 8, 12, 16, 20, 24"], kunci:0, skor:1},
+      {teks:"Tahap 4 — Jumlah keenam suku (S₆) = …", tipe:"angka", kunci:69, skor:1},
+      {teks:"Tahap 5 — Apakah kamu setuju dengan kesimpulan Dina?", tipe:"pilihan", opsi:["Tidak setuju","Setuju"], kunci:0, skor:1},
+      {teks:"Tahap 6 — Kesimpulan yang tepat:", tipe:"pilihan", opsi:["Jumlah 6 suku pertama yang benar adalah 69, bukan 24","Jumlah 6 suku pertama memang 24","Jumlah 6 suku pertama adalah 19"], kunci:0, skor:1},
     ],
-    pembahasan:["Teman Doni keliru: ia memakai Uₙ (tabungan satu bulan), padahal uang sepeda berasal dari TOTAL tabungan → Sₙ.","S₉ = 9/2 × (100.000 + 8×25.000) = 4,5 × 300.000 = Rp1.350.000 (belum cukup)","Kurang 1.500.000 − 1.350.000 = Rp150.000","S₁₀ = 5 × (100.000 + 9×25.000) = 5 × 325.000 = Rp1.625.000 (cukup)","Jadi cukup 10 bulan, sisa 1.625.000 − 1.500.000 = Rp125.000. Hasil 59 bulan tidak wajar."] },
+    pembahasan:["a = 4, b = 7 − 4 = 3, n = 6.","6 × 4 = 24 belum tepat: itu sama dengan menganggap semua suku bernilai 4.","Enam suku pertama: 4, 7, 10, 13, 16, 19.","S₆ = 4 + 7 + 10 + 13 + 16 + 19 = 69 (atau 6/2 × (4 + 19) = 69).","Tidak setuju dengan Dina.","Jumlah yang benar adalah 69."] },
+  { id:5, indikator:"Employing Mathematical Concepts, Facts, and Procedures", judul:"Menabung untuk Kegiatan Kelas",
+    deskripsi:"Memilih serta menggunakan konsep, operasi, prosedur, dan strategi matematika untuk memperoleh solusi.",
+    soal:"Sebuah kelompok siswa menabung untuk kegiatan kelas. Pada minggu pertama mereka mengumpulkan Rp10.000. Setiap minggu berikutnya, jumlah uang yang dikumpulkan bertambah Rp2.000 dari minggu sebelumnya. Jika pola tersebut berlangsung selama 8 minggu, berapa jumlah seluruh uang yang terkumpul? Tunjukkan langkah perhitunganmu.",
+    penting:["Rp10.000","bertambah Rp2.000","8 minggu","jumlah seluruh uang"],
+    tahap:[
+      {teks:"Tahap 1 — Nilai yang diketahui:", tipe:"ganda", label:["a (rupiah)","b (rupiah)","n"], kunci:[10000,2000,8], skor:1},
+      {teks:"Tahap 2 — Konsep yang dipakai:", tipe:"pilihan", opsi:["Deret aritmetika (Sₙ), karena yang dicari jumlah seluruh uang selama 8 minggu","Barisan aritmetika (Uₙ) saja, karena yang dicari uang pada minggu ke-8","Perkalian biasa: 8 × Rp10.000"], kunci:0, skor:2},
+      {teks:"Tahap 3 — Uang pada minggu ke-8 (U₈) = Rp …", tipe:"angka", kunci:24000, skor:2},
+      {teks:"Tahap 4 — Jumlah seluruh uang 8 minggu (S₈) = Rp …", tipe:"angka", kunci:136000, skor:1},
+    ],
+    pembahasan:["a = Rp10.000, b = Rp2.000, n = 8. Ditanya jumlah seluruh uang.","Yang dicari jumlah, jadi pakai deret (Sₙ). Cari U₈ dulu.","U₈ = 10.000 + (8 − 1) × 2.000 = 10.000 + 14.000 = Rp24.000.","S₈ = 8/2 × (10.000 + 24.000) = 4 × 34.000 = Rp136.000."] },
 ];
 
 const KONTEKS_ACAK = [
@@ -1337,6 +1353,9 @@ function renderLiterasi() {
       <div class="tahap"><div><b>${esc(t.teks)}</b> <small class="info">(skor ${t.skor})</small></div>
       ${t.tipe === "angka"
         ? `<input data-i="${i}" id="lit-${s.id}-${i}" class="inLit" inputmode="decimal" value="${esc(jaw[i] == null ? "" : jaw[i])}" placeholder="Tulis angka">`
+        : t.tipe === "ganda"
+        ? `<div class="grid3">${t.label.map((lb, k) => `<label for="lit-${s.id}-${i}-${k}">${esc(lb)}
+            <input id="lit-${s.id}-${i}-${k}" class="inGanda" data-i="${i}" data-k="${k}" inputmode="decimal" value="${esc((jaw[i] || [])[k] == null ? "" : jaw[i][k])}" placeholder="angka"></label>`).join("")}</div>`
         : t.opsi.map((o, k) => `<button class="btn opsi ${String(jaw[i]) === String(k) ? "primary" : ""}" data-i="${i}" data-k="${k}">${esc(o)}</button>`).join("")}
       </div>`).join("")}
     <div class="row" style="margin-top:16px">
@@ -1344,11 +1363,15 @@ function renderLiterasi() {
       <button class="btn primary" id="tNext">${state.tIdx === L.length - 1 ? "Kumpulkan ✔" : "Berikutnya ›"}</button>
     </div>`;
   document.querySelectorAll(".inLit").forEach((el) => (el.oninput = () => { jaw[+el.dataset.i] = el.value; }));
+  document.querySelectorAll(".inGanda").forEach((el) => (el.oninput = () => {
+    const i = +el.dataset.i; jaw[i] = Array.isArray(jaw[i]) ? jaw[i] : []; jaw[i][+el.dataset.k] = el.value;
+  }));
   document.querySelectorAll(".opsi").forEach((el) => (el.onclick = () => { jaw[+el.dataset.i] = el.dataset.k; Musik.efek("klik"); renderLiterasi(); }));
   $("#tPrev").onclick = () => { state.tIdx--; renderLiterasi(); };
   $("#tNext").onclick = async () => {
     if (state.tIdx < L.length - 1) { state.tIdx++; renderLiterasi(); return; }
-    const kosong = L.reduce((n, q) => n + q.tahap.filter((_, i) => !(state.jawabLit[q.id] || [])[i]).length, 0);
+    const terisi = (v, t) => t.tipe === "ganda" ? Array.isArray(v) && t.label.every((_, k) => String(v[k] || "").trim()) : v != null && String(v).trim() !== "";
+    const kosong = L.reduce((n, q) => n + q.tahap.filter((t, i) => !terisi((state.jawabLit[q.id] || [])[i], t)).length, 0);
     if (kosong && !(await tanya(`Masih ada ${kosong} tahap kosong. Tetap kumpulkan?`))) return;
     kumpulkanLiterasi();
   };
@@ -1361,16 +1384,19 @@ function kumpulkanLiterasi() {
     const rinci = s.tahap.map((t, i) => {
       const j = jaw[i];
       let benar;
-      if (t.tipe === "angka") { const v = parseAngka(j); benar = v !== null && Math.abs(v - t.kunci) < 1e-6; }
+      const cocok = (isi, kunci) => { const v = parseAngka(isi); return v !== null && Math.abs(v - kunci) < 1e-6; };
+      if (t.tipe === "angka") benar = cocok(j, t.kunci);
+      else if (t.tipe === "ganda") benar = Array.isArray(j) && t.kunci.every((kc, k) => cocok(j[k], kc));   // semua isian harus benar
       else benar = String(j) === String(t.kunci);
       const dapat = benar ? t.skor : 0; skor += dapat;
       return { benar, skor:dapat, maks:t.skor };
     });
     const m = s.tahap.reduce((x, t) => x + t.skor, 0);
     total += skor; maks += m;
-    return { indikator:s.indikator, skor, maks:m, tahap:rinci, pembahasan:s.pembahasan };
+    return { id:s.id, indikator:s.indikator, skor, maks:m, tahap:rinci, pembahasan:s.pembahasan };
   });
-  const detail = {}; per.forEach((p) => (detail[p.indikator] = p.skor));
+  // Soal 3 dan 5 memakai indikator yang sama, jadi kuncinya diberi nomor soal agar tidak saling menimpa.
+  const detail = {}; per.forEach((p) => (detail[`Soal ${p.id} · ${p.indikator}`] = p.skor));
   catatSkor("literasi", total, maks, detail);
   if (total / maks >= 0.6) { konfeti(); Musik.efek("menang"); } else Musik.efek("benar");
   $("#litDots").innerHTML = "";
@@ -1380,7 +1406,7 @@ function kumpulkanLiterasi() {
     <p class="info" style="text-align:center">${total / maks >= 0.6 ? "Keren! Miko bangga sama kamu." : "Ayo pelajari pembahasannya, lalu coba lagi, ya."}</p>
     ${per.map((p) => `
       <div class="tahap">
-        <div><b>${esc(p.indikator)}</b> — ${p.skor}/${p.maks}</div>
+        <div><b>Soal ${p.id} · ${esc(p.indikator)}</b> — ${p.skor}/${p.maks}</div>
         <div class="bar"><div style="width:${(p.skor / p.maks) * 100}%"></div></div>
         <small>${p.tahap.map((t, i) => `Tahap ${i + 1}: ${t.benar ? "✔" : "✘"}`).join(" · ")}</small>
         <details><summary>Lihat pembahasan</summary><ol class="steps">${p.pembahasan.map((l) => `<li>${esc(l)}</li>`).join("")}</ol></details>
