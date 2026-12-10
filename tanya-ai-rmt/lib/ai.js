@@ -56,6 +56,8 @@ async function handleChat(body, env) {
     temperature: 0.5,
     max_tokens: 900,      // cukup longgar supaya balasan tidak terpotong
     stream: false,
+    // Model NVIDIA "berpikir" dulu sekitar 15 detik; dimatikan supaya siswa tidak menunggu lama.
+    ...(namaModel.startsWith('nvidia/') ? { reasoning: { enabled: false } } : {}),
   });
 
   // Batas waktu total (ms). Di laptop longgar; di Netlify Functions gratis harus < 10 detik,
@@ -63,6 +65,8 @@ async function handleChat(body, env) {
   const batasTotal = parseInt(env.AI_BATAS_WAKTU_MS, 10) || 150000;
   const mulai = Date.now();
   const sisaWaktu = () => batasTotal - (Date.now() - mulai);
+  // Kalau waktunya sempit (Netlify), satu model tidak boleh menghabiskan semua waktu model cadangan.
+  const batasPerCoba = batasTotal <= 10000 ? 5500 : 60000;
 
   let reply = '', statusTerakhir = 0, perluJeda = false;
   for (let i = 0; i < percobaan.length && !reply; i++) {
@@ -76,7 +80,7 @@ async function handleChat(body, env) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
         body: isiPermintaan(percobaan[i]),
-        signal: AbortSignal.timeout(Math.min(60000, sisaWaktu())),   // maksimal 60 detik per percobaan
+        signal: AbortSignal.timeout(Math.min(batasPerCoba, sisaWaktu())),
       });
       statusTerakhir = resp.status;
       if (!resp.ok) {

@@ -43,7 +43,7 @@ Siswa bisa bertanya soal barisan dan deret aritmetika kepada Miko. Miko **tidak 
 
 - Bahasa disesuaikan untuk siswa SMP kelas VIII: kalimat pendek, satu pertanyaan konkret per pesan, tanpa istilah sulit.
 - Tombol bantuan: **Bantu pahami soal**, **Minta petunjuk** (tingkat bantuan 0–4), **Cek jawabanku**, **Soal serupa**, serta pilihan beban **Ringan / Sedang / Berat** untuk mengelola *cognitive load*.
-- AI diakses lewat **OpenRouter** (model gratis Baidu ERNIE, dengan Google Gemma dan NVIDIA Nemotron sebagai cadangan otomatis bila sibuk). OpenRouter dipakai sebagai pengganti DeepSeek karena API DeepSeek berbayar.
+- AI diakses lewat **OpenRouter** (model gratis NVIDIA Nemotron, dengan model Nemotron lain dan Google Gemma sebagai cadangan otomatis bila sibuk). OpenRouter dipakai sebagai pengganti DeepSeek karena API DeepSeek berbayar.
 - Rumus ditampilkan sebagai teks biasa (Sₙ, Uₙ, ×), bukan kode LaTeX.
 
 **Keamanan API key:** API key tidak ada di kode frontend maupun di GitHub. Key disimpan sebagai variabel lingkungan di backend: file `.env` saat dijalankan di laptop (dikecualikan lewat `.gitignore`) dan *Environment Variables* Netlify untuk versi online. Halaman web hanya mengirim pertanyaan ke `/api/chat`; fungsi server (`tanya-ai-rmt/netlify/functions/chat.js`) yang menghubungi AI.
